@@ -1,0 +1,80 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto p-6 bg-gray-900 text-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6">Add New Product</h2>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Product Name -->
+        <div>
+            <label for="id_name" class="block mb-2 text-lg font-semibold">Product Name</label>
+            {{ form.name }}
+        </div>
+
+        <!-- Price -->
+        <div>
+            <label for="id_price" class="block mb-2 text-lg font-semibold">Price</label>
+            {{ form.price }}
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label for="id_description" class="block mb-2 text-lg font-semibold">Description</label>
+            {{ form.description }}
+        </div>
+
+        <!-- Product Image -->
+        <div>
+            <label for="id_image" class="block mb-2 text-lg font-semibold">Product Image</label>
+            {{ form.image }}
+        </div>
+
+        <!-- ZIP File -->
+        <div>
+            <label for="id_zip_file" class="block mb-2 text-lg font-semibold">ZIP File</label>
+            {{ form.zip_file }}
+        </div>
+
+        <!-- Category -->
+        <div>
+            <label for="{{ form.category.id_for_label }}" class="block mb-2 text-lg font-semibold">Category</label>
+            {{ form.category }}
+        </div>
+
+        <!-- Subcategory -->
+        <div>
+            <label for="{{ form.subcategory.id_for_label }}" class="block mb-2 text-lg font-semibold">Subcategory</label>
+            {{ form.subcategory }}
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+            <button type="submit"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg">
+                Add Product
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('id_category').addEventListener('change', function() {
+        var categoryId = this.value;
+        var subcategoryField = document.getElementById('id_subcategory');
+
+        fetch(`/get_subcategories/${categoryId}/`)
+            .then(response => response.json())
+            .then(data => {
+                subcategoryField.innerHTML = '<option value="">Select a Subcategory</option>';
+                data.subcategories.forEach(function(sub) {
+                    var option = document.createElement('option');
+                    option.value = sub.id;
+                    option.text = sub.name;
+                    subcategoryField.appendChild(option);
+                });
+            });
+    });
+</script>
+{% endblock %}

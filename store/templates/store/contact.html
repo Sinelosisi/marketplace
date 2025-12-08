@@ -1,0 +1,66 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Contact Us - My Shop{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 py-20 text-white rounded-lg">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-5xl font-extrabold mb-4">Contact Us</h1>
+            <p class="text-lg mb-8 opacity-80">Have questions or need support? We're here to help you!</p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-16 bg-gray-900 mt-16 rounded-lg">
+        <div class="container mx-auto text-center px-4">
+            <h2 class="text-3xl font-semibold mb-8 text-white">Get In Touch</h2>
+            <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-lg shadow-xl mt-16">
+                <form action="#" method="POST" class="space-y-6">
+                    <div class="mb-4">
+                        <label for="name" class="block text-white text-sm font-semibold">Full Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 mt-2 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-white text-sm font-semibold">Email Address</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 mt-2 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="block text-white text-sm font-semibold">Your Message</label>
+                        <textarea id="message" name="message" class="w-full p-3 mt-2 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 px-6 bg-gradient-to-r from-gray-700 to-gray-500 text-white text-lg font-semibold rounded-lg hover:bg-gradient-to-l transition duration-200">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="py-16 bg-gray-800 text-white mt-16 rounded-lg">
+        <div class="container mx-auto text-center px-4">
+            <h2 class="text-3xl font-semibold mb-8">Our Contact Information</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Email -->
+                <div class="flex items-center justify-center">
+                    <div class="bg-gray-700 p-6 rounded-full text-3xl text-white shadow-lg">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="ml-6">
+                        <h3 class="text-xl font-semibold">Email</h3>
+                        <p class="text-gray-400">support@myshop.com</p>
+                    </div>
+                </div>
+                <!-- Phone -->
+                <div class="flex items-center justify-center">
+                    <div class="bg-gray-700 p-6 rounded-full text-3xl text-white shadow-lg">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="ml-6">
+                        <h3 class="text-xl font-semibold">Phone</h3>
+                        <p class="text-gray-400">+1 (800) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

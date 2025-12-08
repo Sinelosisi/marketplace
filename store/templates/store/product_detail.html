@@ -1,0 +1,143 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-gray-800 p-8 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+    <!-- Product Image -->
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-96 object-cover rounded-lg shadow-lg transform transition-all hover:scale-105 hover:shadow-xl">
+
+    <!-- Product Info -->
+    <h1 class="text-4xl font-extrabold text-white mt-6">{{ product.name }}</h1>
+    <p class="text-gray-400 mt-2">{{ product.description }}</p>
+
+    <!-- Seller and Rating -->
+    <div class="mt-4">
+        <p class="text-white">Seller:
+            {% if seller %}
+                <a href="{% url 'user_profile' seller.username %}" class="font-semibold text-indigo-400 hover:underline">
+                    {{ seller.username }}
+                </a>
+            {% else %}
+                <span class="text-gray-400">Unknown</span>
+            {% endif %}
+        </p>
+        <p class="text-white">Rating:
+            <span class="text-yellow-400 font-semibold">{{ average_rating|floatformat:1 }}/5</span>
+        </p>
+    </div>
+
+    <!-- Conditional Sections: Buy, Report, Edit, Delete, and Reviews -->
+    {% if product.owner != user %}
+        <!-- Buy Button -->
+        <div class="mt-6">
+            <p class="text-2xl font-bold text-indigo-500">{{ product.price }} USDT</p>
+            <p class="text-sm text-gray-400 mb-4">Total Sales: <span class="font-semibold text-indigo-400">{{ product.sales_count }}</span></p>
+
+            <form id="order-form" action="{% url 'create_order' product.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="bg-green-500 hover:bg-green-400 text-white py-3 px-6 rounded-full shadow-lg transform transition-all hover:scale-105">
+                    Buy Now
+                </button>
+
+                {% if has_access %}
+                    <a href="{{ product.zip_file.url }}" class="mt-4 inline-block text-green-400 hover:underline">Download</a>
+                {% else %}
+                    <p class="text-red-400 mt-2">You must purchase this product to download it.</p>
+                {% endif %}
+            </form>
+        </div>
+
+        <!-- Report Seller Section -->
+        <div class="mt-8 bg-gray-900 p-6 rounded-lg shadow-md">
+            <h3 class="text-xl font-semibold text-white">Report this seller</h3>
+            <form id="report-form" class="mt-4">
+                <label for="reason" class="text-white">Reason:</label>
+                <select id="reason" name="reason" required class="p-2 rounded bg-gray-800 text-white border-gray-300 w-full mt-4">
+                    <option value="fraud">Fraud / Scam</option>
+                    <option value="copyright">Copyright Infringement</option>
+                    <option value="spam">Spam / Misleading</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <textarea id="description" name="description" placeholder="Describe the issue (optional)" class="w-full mt-2 bg-gray-700 text-white rounded p-3"></textarea>
+
+                <button type="submit" class="mt-4 bg-red-500 hover:bg-red-400 text-white py-3 px-6 rounded-full transform transition-all hover:scale-105">
+                    Submit Report
+                </button>
+            </form>
+            <p id="report-result" class="mt-4 text-green-400"></p>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="mt-10">
+            <h3 class="text-2xl font-semibold text-white mb-4">Reviews</h3>
+
+            {% for review in reviews %}
+                <div class="bg-gray-700 p-4 rounded-lg mb-4">
+                    <p class="text-yellow-400 text-lg font-bold">Rating: {{ review.rating }} / 5</p>
+                    <p class="text-white mt-2">{{ review.comment }}</p>
+                    <p class="text-gray-400 mt-1 text-sm">By: {{ review.user.username }}</p>
+                </div>
+            {% empty %}
+                <p class="text-gray-400">No reviews yet.</p>
+            {% endfor %}
+
+            <!-- Submit Review -->
+            {% if user_has_reviewed %}
+                <p class="text-green-400 mt-6">You have already submitted a review for this product.</p>
+            {% else %}
+                <form method="post" class="mt-6 bg-gray-900 p-6 rounded-lg shadow-md">
+                    {% csrf_token %}
+                    <label for="rating" class="text-white">Rating:</label>
+                    <select id="rating" name="rating" required class="w-full mt-2 bg-gray-700 text-white rounded p-2">
+                        <option value="">Select rating</option>
+                        {% for i in "12345" %}
+                            <option value="{{ i }}">{{ i }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="review" class="text-white mt-4 block">Comment:</label>
+                    <textarea id="review" name="review" rows="4" class="w-full bg-gray-700 text-white rounded p-3 mt-2" placeholder="Write your comment..."></textarea>
+
+                    <button type="submit" class="mt-4 bg-green-600 hover:bg-green-500 text-white py-2 px-6 rounded-full">
+                        Submit Review
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <!-- Show All Information for Product Owner -->
+        <div class="mt-6 bg-gray-900 p-6 rounded-lg shadow-md">
+            <h3 class="text-2xl text-white font-semibold">Product Details for the Owner</h3>
+            <div class="mt-4">
+                <p class="text-white">Product Name: {{ product.name }}</p>
+                <p class="text-white">Description: {{ product.description }}</p>
+                <p class="text-white">Price: {{ product.price }} USDT</p>
+                <p class="text-white">Total Sales: {{ product.sales_count }}</p>
+                <p class="text-white">Rating: {{ average_rating|floatformat:1 }}/5</p>
+            </div>
+
+            <div class="flex space-x-4 mt-4">
+                <!-- Edit Product Button -->
+                <a href="{% url 'edit_product' product.id %}" class="text-indigo-500 hover:underline flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5" />
+                    </svg>
+                    <span>Edit Product</span>
+                </a>
+
+                <!-- Delete Product Button -->
+                <form action="{% url 'delete_product' product.id %}" method="post" class="flex items-center space-x-2">
+                    {% csrf_token %}
+                    <button type="submit" class="text-red-500 hover:underline flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        <span>Delete Product</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

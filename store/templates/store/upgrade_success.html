@@ -1,0 +1,62 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-gradient-to-r from-gray-900 to-gray-800 p-8 rounded-3xl shadow-xl space-y-6 transform transition-all hover:scale-105 hover:shadow-2xl">
+    <h2 class="text-3xl font-bold text-white text-center">Upgrade to Premium</h2>
+
+    <p class="text-lg text-white text-center">Compare plans and unlock powerful features by going Premium.</p>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full mt-6 text-white border border-gray-700 rounded-xl overflow-hidden">
+            <thead class="bg-gray-800 text-left text-sm uppercase">
+                <tr>
+                    <th class="p-4">Feature</th>
+                    <th class="p-4 text-center">Free</th>
+                    <th class="p-4 text-center">Premium</th>
+                </tr>
+            </thead>
+            <tbody class="bg-gray-900 divide-y divide-gray-700">
+                <tr>
+                    <td class="p-4">Product Upload Limit</td>
+                    <td class="p-4 text-center">5 Products</td>
+                    <td class="p-4 text-center font-semibold text-green-400">Unlimited</td>
+                </tr>
+                <tr>
+                    <td class="p-4">Commission Rate</td>
+                    <td class="p-4 text-center">20%</td>
+                    <td class="p-4 text-center font-semibold text-green-400">10%</td>
+                </tr>
+                <tr>
+                    <td class="p-4">Priority Support</td>
+                    <td class="p-4 text-center">–</td>
+                    <td class="p-4 text-center font-semibold text-green-400">✔</td>
+                </tr>
+                <tr>
+                    <td class="p-4">Featured Product Placement</td>
+                    <td class="p-4 text-center">–</td>
+                    <td class="p-4 text-center font-semibold text-green-400">✔</td>
+                </tr>
+                <tr>
+                    <td class="p-4">Monthly Ad Credit</td>
+                    <td class="p-4 text-center">–</td>
+                    <td class="p-4 text-center font-semibold text-green-400">$5</td>
+                </tr>
+                <tr>
+                    <td class="p-4">Access to Premium-Only Deals</td>
+                    <td class="p-4 text-center">–</td>
+                    <td class="p-4 text-center font-semibold text-green-400">✔</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <div class="flex justify-center">
+            <button type="submit" class="inline-block bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105">
+                Upgrade to Premium
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

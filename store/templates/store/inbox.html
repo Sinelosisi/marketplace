@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-8 bg-black bg-opacity-80 backdrop-blur-md rounded-3xl shadow-2xl space-y-6">
+    <!-- Title -->
+    <h2 class="text-4xl font-extrabold text-white text-center tracking-wide uppercase">Messages Inbox</h2>
+
+    <!-- New Message Button -->
+    <div class="flex justify-end">
+        <a href="{% url 'new_message' %}" class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white py-3 px-6 rounded-full shadow-lg transition transform hover:-translate-y-1 hover:scale-105">
+            <i class="fas fa-plus mr-2"></i> New Message
+        </a>
+    </div>
+
+    <!-- Message List -->
+    <div class="bg-gray-900 bg-opacity-90 p-6 rounded-xl shadow-inner space-y-6">
+        <h3 class="text-2xl font-semibold text-gray-200 mb-4">Recent Conversations</h3>
+        <ul class="space-y-4">
+            {% for user in users %}
+                <li class="flex justify-between items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg shadow-md transition-transform transform hover:-translate-y-0.5">
+                    <a href="{% url 'chat' user.id %}" class="text-gray-100 font-medium hover:text-indigo-300">
+                        <i class="fas fa-comment-alt mr-2 text-indigo-400"></i> Chat with {{ user.username }}
+                    </a>
+                    <!-- Display timestamp of last message -->
+                    <span class="text-gray-500 text-sm italic">Last: {{ user.last_message_time }}</span>
+                </li>
+            {% empty %}
+                <li class="text-gray-400 italic text-center">No conversations yet. Start a new message!</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

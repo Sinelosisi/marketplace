@@ -1,0 +1,39 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrahead %}
+<!-- اضافه کردن فونت و Tailwind -->
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center text-4xl font-bold text-purple-500 drop-shadow-lg mb-12">
+        Admin Dashboard
+    </h1>
+    <div class="row">
+        <!-- Card for Total Products -->
+        <div class="col-md-6 col-lg-4">
+            <div class="bg-gray-800 text-white rounded-lg shadow-xl p-6 transition-transform transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-400">
+                <h5 class="text-xl font-semibold text-cyan-400 text-shadow-lg">Total Products</h5>
+                <p class="text-3xl mt-4 text-white">{{ total_products }}</p>
+            </div>
+        </div>
+
+        <!-- Card for Total Sales -->
+        <div class="col-md-6 col-lg-4">
+            <div class="bg-gray-800 text-white rounded-lg shadow-xl p-6 transition-transform transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-400">
+                <h5 class="text-xl font-semibold text-cyan-400 text-shadow-lg">Total Sales</h5>
+                <p class="text-3xl mt-4 text-white">{{ total_sales }}</p>
+            </div>
+        </div>
+
+        <!-- Card for Pending Orders -->
+        <div class="col-md-6 col-lg-4">
+            <div class="bg-gray-800 text-white rounded-lg shadow-xl p-6 transition-transform transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-400">
+                <h5 class="text-xl font-semibold text-cyan-400 text-shadow-lg">Pending Orders</h5>
+                <p class="text-3xl mt-4 text-white">{{ total_pending_orders }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

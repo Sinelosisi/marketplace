@@ -1,0 +1,16 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-gray-800 p-8 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+    <h1 class="text-4xl font-extrabold text-white mb-6">Edit Product: {{ product.name }}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- فرم را به صورت خودکار نمایش می‌دهد -->
+
+        <button type="submit" class="bg-blue-500 hover:bg-blue-400 text-white py-3 px-6 rounded-full shadow-lg transform transition-all hover:scale-105">
+            Save Changes
+        </button>
+    </form>
+</div>
+{% endblock %}

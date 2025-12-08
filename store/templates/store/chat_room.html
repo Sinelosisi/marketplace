@@ -1,0 +1,49 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-6 rounded-lg shadow-lg">
+    <h2 class="text-2xl font-bold text-white mb-4">Chat with Support</h2>
+
+    <div id="chat-messages" class="bg-gray-800 p-4 rounded-lg h-64 overflow-auto space-y-4">
+        <!-- پیام‌ها اینجا نمایش داده میشن -->
+    </div>
+
+    <div class="mt-4 flex items-center">
+        <input id="chat-input" class="w-full p-2 bg-gray-700 text-white rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" type="text" placeholder="Type a message..." />
+        <button id="send-button" class="ml-2 bg-gradient-to-r from-indigo-500 to-pink-500 hover:bg-gradient-to-l text-white font-bold py-2 px-4 rounded-lg shadow-lg transform transition-all duration-300 hover:scale-105">
+            Send
+        </button>
+    </div>
+</div>
+
+<script>
+    const roomName = "{{ room_name }}";
+    const chatSocket = new WebSocket(
+        'ws://' + window.location.host + '/ws/chat/' + roomName + '/'
+    );
+
+    chatSocket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('mb-2', 'text-white', 'p-2', 'rounded-lg', 'bg-gray-700');
+        messageDiv.textContent = data.message;
+        document.querySelector('#chat-messages').appendChild(messageDiv);
+        // Scroll to the bottom of the chat
+        const chatMessages = document.querySelector('#chat-messages');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    chatSocket.onclose = function(e) {
+        console.error('Chat socket closed unexpectedly');
+    };
+
+    document.querySelector('#send-button').onclick = function(e) {
+        const messageInputDom = document.querySelector('#chat-input');
+        const message = messageInputDom.value;
+        if (message.trim()) {
+            chatSocket.send(JSON.stringify({'message': message}));
+            messageInputDom.value = '';
+        }
+    };
+</script>
+{% endblock %}

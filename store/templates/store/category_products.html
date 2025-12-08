@@ -1,0 +1,44 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Category Header Section -->
+<section class="relative text-center py-10 bg-gradient-to-r from-gray-900 to-gray-700 rounded-lg">
+    <div class="relative z-10 text-white">
+        <h1 class="text-3xl font-bold text-shadow-neon">{{ category.name }}</h1>
+        <p class="mt-4 text-xl">Explore products in this category</p>
+    </div>
+</section>
+
+<!-- Category Products Section -->
+<section class="px-2 py-4 bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800 mt-16 rounded-lg fade-in">
+    <h2 class="text-3xl font-bold text-center text-white mb-12 text-shadow-neon">Products in {{ category.name }}</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        {% for product in products %}
+        <div class="bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800 rounded-xl overflow-hidden shadow-lg transform transition-all hover:scale-105 hover:shadow-2xl product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-60 object-cover rounded-t-xl">
+            <div class="p-4">
+                <h3 class="text-xl font-semibold text-white">{{ product.name }}</h3>
+                <p class="text-gray-400 mt-2">{{ product.price }} USDT</p>
+
+                <!-- Seller Name Link -->
+                <p class="text-gray-300 mt-2">Seller:
+                    {% if product.owner %}
+                        <a href="{% url 'user_profile' product.owner.username %}" class="font-semibold text-indigo-400 hover:underline">
+                            {{ product.owner.username }}
+                        </a>
+                    {% else %}
+                        <span class="text-gray-400">Unknown</span>
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'product_detail' product.id %}" class="block mt-4 text-gray-300 hover:text-gray-400 hover:underline transition-all">View Details</a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-white text-center w-full py-4">No products found in this category.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

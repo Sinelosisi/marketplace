@@ -1,0 +1,21 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-3xl shadow-xl space-y-6">
+    <h2 class="text-3xl font-bold text-white">Subscription Status</h2>
+
+    <div class="mt-6">
+        {% if user.is_premium %}
+            <p class="text-green-500 font-semibold">You are a Premium member!</p>
+            <p class="text-gray-400">Enjoy all the exclusive features of your subscription.</p>
+        {% else %}
+            <p class="text-red-500 font-semibold">You are not a Premium member.</p>
+            <p class="text-gray-400">Upgrade your subscription to access premium features.</p>
+        {% endif %}
+    </div>
+
+    <div class="mt-6">
+        <a href="{% url 'upgrade_to_premium' %}" class="bg-blue-600 text-white py-2 px-6 rounded-full">Upgrade Now</a>
+    </div>
+</div>
+{% endblock %}

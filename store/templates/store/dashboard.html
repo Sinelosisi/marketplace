@@ -1,0 +1,49 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-gray-900 p-6 rounded-lg shadow-xl">
+    <h2 class="text-3xl font-bold text-center text-white drop-shadow-[0_0_10px_rgba(255,255,255,1)]">
+        Your Dashboard
+    </h2>
+
+    <h3 class="mt-8 text-xl font-semibold text-white drop-shadow-[0_0_10px_rgba(255,255,255,1)]">
+        Your Products
+    </h3>
+    <table class="w-full mt-4 text-white rounded-lg overflow-hidden">
+        <thead class="bg-gray-800 text-gray-300">
+            <tr>
+                <th class="p-3 text-left">Product</th>
+                <th class="p-3 text-left">Views</th>
+                <th class="p-3 text-left">Total Sales</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr class="hover:bg-gray-700 transition-all border-b border-gray-600">
+                <td class="p-3">{{ product.name }}</td>
+                <td class="p-3">{{ product.stats.total_views }}</td>
+                <td class="p-3">{{ product.stats.total_sales }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td class="p-3 text-gray-400 italic" colspan="3">No products yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-10 text-xl font-semibold text-white drop-shadow-[0_0_10px_rgba(255,255,255,1)]">
+        Active Auctions
+    </h3>
+    <ul class="mt-4 space-y-3">
+        {% for auction in auctions %}
+        <li class="p-4 bg-gray-800 rounded border border-gray-600 text-white hover:shadow-lg hover:shadow-gray-500/40 transition-all">
+            {{ auction.product.name }} –
+            <span class="text-green-400 font-semibold">{{ auction.highest_bid }} USDT</span>
+        </li>
+        {% empty %}
+        <li class="text-gray-400 italic">No active auctions found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
